@@ -2,7 +2,7 @@
 
 Companies have thousands of courses in their learning platforms, and most of them are tagged badly or not at all. TaxoSort is my attempt at fixing that. You paste in a list of course titles, pick a framework, and an LLM sorts every title into a clean, structured taxonomy you can export straight into an LMS.
 
-**[Live demo](https://rafiasimran.github.io/taxosort1/taxosort1.html)** (demo mode works without an API key)
+**[Live demo](https://rafiasimran.github.io/taxosort1/taxosort1.html)** (main branch demo; v2 changes are on this branch)
 
 ## What it does
 
@@ -11,9 +11,9 @@ Companies have thousands of courses in their learning platforms, and most of the
   - Bloom's Taxonomy: Level → Domain → Skill → Learning Outcome
   - Skills & Competency: Function → Competency → Skill → Proficiency
 - **Three AI providers in one UI:** Anthropic Claude, Google Gemini and OpenAI, switchable from the settings panel
-- **Analytics as you go:** a content health score, the confidence distribution and the top domains
-- **LMS-ready export:** filtered results as CSV (shaped for SAP SuccessFactors, Cornerstone, Moodle and Workday Learning) or as JSON
-- **Demo mode** with synthetic SAP, technology, business, data science and HR content, so anyone can try it
+- **Analytics as you go:** a high-confidence share, the confidence distribution and the top domains
+- **LMS-ready export:** filtered results as generic CSV (LMS-specific mapping required) or as JSON
+- **Demo mode** with local keyword rules and synthetic SAP, technology, business, data science and HR content, so anyone can try it
 
 ## How it's built
 
@@ -34,23 +34,22 @@ TaxoSort uses a "bring your own key" model. Your API key and your course data go
 3. Paste an API key for Claude, Gemini or OpenAI into the settings panel, or just use demo mode.
 4. Paste your course titles, one per line, and click **Classify Now**.
 
-## Known limitations
+## V2 review workflow
 
-- **Titles are classified one at a time**, so a long list is slow. Sending them in batches would be faster and cheaper.
-- **The confidence score comes from the model itself.** It's the model's own guess, not a measured accuracy, so low-confidence rows still need a human check.
-- **Results aren't saved.** If you close the tab before exporting, they're gone.
-- **Model names are fixed in the code** (`claude-sonnet-4-20250514`, `gemini-2.0-flash`, `gpt-4o-mini`). When a provider retires a model, that provider stops working until the name is updated.
-- **Demo mode only knows the sample titles.** Any other title gets the same placeholder category.
-- **The API key is typed into the page.** It's only sent to the provider you pick, but on a shared computer you should use a key with a spending limit and delete it afterwards.
+- Enter up to 100 unique titles (300 characters each).
+- Local classification uses transparent keyword rules for all three frameworks; unknown titles remain unclassified. No model is called in local mode.
+- Live AI results are validated for required fields and confidence labels. This is structural validation, not proof of semantic accuracy.
+- Review and edit the four taxonomy fields before marking a row approved. Filter by review state and export the visible rows in CSV or JSON.
+- Run metadata stays attached to the selected framework/provider even if configuration changes later.
+- Cancel in-progress requests. Already-submitted requests may still incur provider charges.
+- CSV exports neutralize common spreadsheet formula prefixes.
 
-## Tech
+## Security and limitations
 
-HTML · CSS · JavaScript · Claude API · Gemini API · OpenAI API · GitHub Pages
+This remains a static browser prototype. Live mode uses browser-entered credentials and sends course titles directly to the selected provider. Use only restricted credentials and approved non-sensitive data. Provider retention policies and charges apply. Do not use production secrets. A server-side credential architecture, rate limits, independent security testing, measured classification accuracy, persistent storage, batching and verified LMS integrations remain future work. Confidence is not measured accuracy. Local rules are intentionally simple and may misclassify ambiguous titles. Human review is recommended before export.
 
-## License
+## Verification
 
-MIT
+The changes have been inspected in the committed source. Browser end-to-end and live API testing are not yet completed.
 
----
-
-Built by **Rafia Imran** · [GitHub profile](https://github.com/rafiasimran) · [Live CV](https://rafiaimran.cloud)
+MIT license.
