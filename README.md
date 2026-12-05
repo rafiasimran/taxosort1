@@ -60,6 +60,6 @@ Local v3 mode does not send course titles to an AI provider. The optional privat
 
 ## License
 
-MIT (see repository license).
+The original project documentation identifies the license as MIT. A standalone LICENSE file has not been added.
 
 Project maintained by [rafiasimran](https://github.com/rafiasimran).
