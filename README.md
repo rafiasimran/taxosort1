@@ -2,19 +2,11 @@
 
 TaxoSort is a portfolio application for organizing course catalogs into structured learning taxonomies. It helps learning and development teams explore consistent metadata, review classification suggestions and prepare data for LMS import workflows.
 
-**[Try TaxoSort v3](https://taxosort-v3.vercel.app)** — free local demo, no API key required.
+**[Launch TaxoSort](https://taxosort-v3.vercel.app)** — free local demo, no API key required.
 
-## Versions
+**Current release:** v3 — React, TypeScript and Vite. Previous iterations are documented in [CHANGELOG.md](CHANGELOG.md).
 
-| Version | Implementation | Demo | Source |
-| --- | --- | --- | --- |
-| v3 (latest demo) | React, TypeScript, Vite, serverless API, evaluation lab | [Open v3](https://taxosort-v3.vercel.app) | [v3 branch](https://github.com/rafiasimran/taxosort1/tree/enhancement/taxosort-v3) |
-| v2 | Local classification, editable review, validated responses, filtered exports | [Open v2](https://taxosort-v2.vercel.app) | [v2 branch](https://github.com/rafiasimran/taxosort1/tree/enhancement/taxosort-v2) |
-| v1 (legacy) | Single-file browser prototype | [Open legacy demo](https://rafiasimran.github.io/taxosort1/taxosort1.html) | main |
-
-This branch contains the latest React and TypeScript implementation. The legacy single-file prototype remains available as `taxosort1.html`.
-
-## What v3 does
+## Features
 
 - Three taxonomy frameworks: Standard L&D, revised Bloom's Taxonomy-inspired classification, and Skills & Competency.
 - Free local keyword-based classification with deduplication, input limits and uncertainty handling.
