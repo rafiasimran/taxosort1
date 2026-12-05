@@ -2,7 +2,7 @@
 
 Companies have thousands of courses in their learning platforms, and most of them are tagged badly or not at all. TaxoSort is my attempt at fixing that. You paste in a list of course titles, pick a framework, and local keyword rules or an optional LLM suggest a structured taxonomy for human review and generic LMS-oriented export.
 
-**[TaxoSort v2 demo](https://taxosort-v2.vercel.app)** · [Latest v3 demo](https://taxosort-v3.vercel.app)
+**Legacy development iteration.** [Launch the current TaxoSort application](https://taxosort-v3.vercel.app).
 
 This branch contains the v2 single-file implementation. The React and TypeScript version is maintained on the v3 branch.
 
