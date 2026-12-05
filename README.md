@@ -1,56 +1,65 @@
-# TaxoSort: AI Learning Content Classifier
+# TaxoSort — Learning Content Classification & Analytics
 
-Companies have thousands of courses in their learning platforms, and most of them are tagged badly or not at all. TaxoSort is my attempt at fixing that. You paste in a list of course titles, pick a framework, and an LLM sorts every title into a clean, structured taxonomy you can export straight into an LMS.
+TaxoSort is a portfolio application for organizing course catalogs into structured learning taxonomies. It helps learning and development teams explore consistent metadata, review classification suggestions and prepare data for LMS import workflows.
 
-**[Live demo](https://rafiasimran.github.io/taxosort1/taxosort1.html)** (demo mode works without an API key)
+**[Try TaxoSort v3](https://taxosort-v3.vercel.app)** — free local demo, no API key required.
 
-## What it does
+## Versions
 
-- **Three classification frameworks**
-  - Standard L&D: Domain → Category → Subcategory → Topic
-  - Bloom's Taxonomy: Level → Domain → Skill → Learning Outcome
-  - Skills & Competency: Function → Competency → Skill → Proficiency
-- **Three AI providers in one UI:** Anthropic Claude, Google Gemini and OpenAI, switchable from the settings panel
-- **Analytics as you go:** a content health score, the confidence distribution and the top domains
-- **LMS-ready export:** filtered results as CSV (shaped for SAP SuccessFactors, Cornerstone, Moodle and Workday Learning) or as JSON
-- **Demo mode** with synthetic SAP, technology, business, data science and HR content, so anyone can try it
+| Version | Implementation | Demo | Source |
+| --- | --- | --- | --- |
+| v3 (latest demo) | React, TypeScript, Vite, serverless API, evaluation lab | [Open v3](https://taxosort-v3.vercel.app) | [v3 branch](https://github.com/rafiasimran/taxosort1/tree/enhancement/taxosort-v3) |
+| v2 | Local classification, editable review, validated responses, filtered exports | [Open v2](https://taxosort-v2.vercel.app) | [v2 branch](https://github.com/rafiasimran/taxosort1/tree/enhancement/taxosort-v2) |
+| v1 (legacy) | Single-file browser prototype | [Open legacy demo](https://rafiasimran.github.io/taxosort1/taxosort1.html) | main |
 
-## How it's built
+The modern source is being reviewed in draft pull requests [#1](https://github.com/rafiasimran/taxosort1/pull/1) and [#2](https://github.com/rafiasimran/taxosort1/pull/2). The main branch retains the legacy HTML application.
 
-I kept it deliberately small: **one HTML file, no build step, no backend.**
+## What v3 does
 
-- HTML5 and CSS3 with a responsive grid and a dark theme
-- Vanilla JavaScript with `async`/`await`, sending one request per title
-- Requests go straight from the browser to the AI provider over HTTPS
+- Three taxonomy frameworks: Standard L&D, revised Bloom's Taxonomy-inspired classification, and Skills & Competency.
+- Free local keyword-based classification with deduplication, input limits and uncertainty handling.
+- Human review: inspect, edit and approve taxonomy fields before exporting.
+- Filtered CSV and JSON exports with review provenance and common spreadsheet formula-prefix safeguards.
+- An optional private server-side AI endpoint with bounded batches and response validation.
+- An evaluation lab comparing local first-level classifications with synthetic reference labels.
 
-## Privacy
+## Try it
 
-TaxoSort uses a "bring your own key" model. Your API key and your course data go directly from your browser to the provider you chose. There's no server in between, no database and no tracking.
+1. Open the v3 demo.
+2. Load the synthetic sample or enter one course title per line.
+3. Select a taxonomy and classify using the free local engine.
+4. Review the suggestions, correct fields and approve rows.
+5. Filter and export the results. Open the Evaluation Lab to inspect benchmark results.
 
-## Run it yourself
+## Development
 
-1. Download `taxosort1.html` (or clone the repo).
-2. Open it in any modern browser.
-3. Paste an API key for Claude, Gemini or OpenAI into the settings panel, or just use demo mode.
-4. Paste your course titles, one per line, and click **Classify Now**.
+For the modern implementation:
 
-## Known limitations
+```bash
+git clone https://github.com/rafiasimran/taxosort1.git
+cd taxosort1
+git switch enhancement/taxosort-v3
+npm install
+npm run build
+npm run dev
+```
 
-- **Titles are classified one at a time**, so a long list is slow. Sending them in batches would be faster and cheaper.
-- **The confidence score comes from the model itself.** It's the model's own guess, not a measured accuracy, so low-confidence rows still need a human check.
-- **Results aren't saved.** If you close the tab before exporting, they're gone.
-- **Model names are fixed in the code** (`claude-sonnet-4-20250514`, `gemini-2.0-flash`, `gpt-4o-mini`). When a provider retires a model, that provider stops working until the name is updated.
-- **Demo mode only knows the sample titles.** Any other title gets the same placeholder category.
-- **The API key is typed into the page.** It's only sent to the provider you pick, but on a shared computer you should use a key with a spending limit and delete it afterwards.
+See [v3 setup and limitations](https://github.com/rafiasimran/taxosort1/blob/enhancement/taxosort-v3/V3.md) for server configuration.
 
-## Tech
+## Verified v3 build results
 
-HTML · CSS · JavaScript · Claude API · Gemini API · OpenAI API · GitHub Pages
+- TypeScript check and Vite production build passed.
+- 10/10 automated unit tests passed.
+- Local classifier matched 15 of 18 authored synthetic first-level reference labels (83.3%).
+
+This small development fixture is not an independent evaluation dataset or a measure of LLM accuracy. Browser end-to-end testing and live provider testing remain pending.
+
+## Privacy and limitations
+
+Local v3 mode does not send course titles to an AI provider. The optional private AI endpoint is disabled until server credentials and access control are configured. Provider policies and charges apply when enabled. Do not enter secrets or confidential course data into the legacy browser-key versions. Title-only classifications are suggestions; confidence is not measured accuracy. Exports require mapping to the target LMS; there are no verified direct LMS integrations or persistent storage.
 
 ## License
 
-MIT
+MIT (see repository license).
 
----
-
-Built by **Rafia Imran** · [GitHub profile](https://github.com/rafiasimran) · [Live CV](https://rafiaimran.cloud)
+Project maintained by [rafiasimran](https://github.com/rafiasimran).
