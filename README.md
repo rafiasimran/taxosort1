@@ -1,8 +1,10 @@
 # TaxoSort: AI Learning Content Classifier
 
-Companies have thousands of courses in their learning platforms, and most of them are tagged badly or not at all. TaxoSort is my attempt at fixing that. You paste in a list of course titles, pick a framework, and an LLM sorts every title into a clean, structured taxonomy you can export straight into an LMS.
+Companies have thousands of courses in their learning platforms, and most of them are tagged badly or not at all. TaxoSort is my attempt at fixing that. You paste in a list of course titles, pick a framework, and local keyword rules or an optional LLM suggest a structured taxonomy for human review and generic LMS-oriented export.
 
-**[Live demo](https://rafiasimran.github.io/taxosort1/taxosort1.html)** (main branch demo; v2 changes are on this branch)
+**[TaxoSort v2 demo](https://taxosort-v2.vercel.app)** · [Latest v3 demo](https://taxosort-v3.vercel.app)
+
+This branch contains the v2 single-file implementation. The React and TypeScript version is maintained on the v3 branch.
 
 ## What it does
 
@@ -52,4 +54,4 @@ This remains a static browser prototype. Live mode uses browser-entered credenti
 
 The changes have been inspected in the committed source. Browser end-to-end and live API testing are not yet completed.
 
-MIT license.
+The original project documentation identifies the license as MIT; a standalone LICENSE file has not been added.
