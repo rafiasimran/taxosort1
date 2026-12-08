@@ -1,14 +1,13 @@
 name: TaxoSort quality
 on:
   push:
-    branches: [enhancement/taxosort-v3, main]
+    branches: [enhancement/taxosort-v3]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   quality:
-    if: ${{ hashFiles('package.json') != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
