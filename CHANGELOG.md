@@ -1,5 +1,12 @@
 # TaxoSort — Changelog
 
+## Unreleased — engineering quality
+
+- Added architecture and product briefs.
+- Added Playwright browser scenarios and a CI workflow with dependency auditing.
+- Added dependency update configuration; activation and CI results remain unverified.
+- No new release or production deployment is claimed.
+
 ## v3 — Current release
 
 - React, TypeScript and Vite interface with a modular architecture.
