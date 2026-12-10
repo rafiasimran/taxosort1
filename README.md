@@ -25,26 +25,44 @@ TaxoSort is a portfolio application for organizing course catalogs into structur
 
 ## Development
 
-For the modern implementation:
+Requires Node.js 22.12 or newer.
 
 ```bash
 git clone https://github.com/rafiasimran/taxosort1.git
 cd taxosort1
-git switch enhancement/taxosort-v3
-npm install
-npm run build
-npm run dev
+npm ci
+npm run dev          # local dev server
+npm run build        # type check, unit tests, production build
+npm run format:check # Prettier
 ```
 
-See [v3 setup and limitations](V3.md) for server configuration.
+Browser tests (Playwright) run against the production preview:
+
+```bash
+npm run build && npm run preview &
+npx playwright test tests/browser.spec.cjs
+```
+
+### Layout
+
+```
+src/core.ts            taxonomy frameworks, local classifier, CSV export, benchmark
+src/main.tsx           app shell and the classify / review workspace
+src/components/        evaluation lab and architecture pages
+api/classify.ts        optional server-side AI endpoint (Vercel function)
+tests/core.test.ts     unit tests (node:test)
+tests/browser.spec.cjs end-to-end tests (Playwright)
+```
+
+See [V3.md](V3.md) for server configuration and known limitations.
 
 ## Verified v3 build results
 
 - TypeScript check and Vite production build passed.
-- 10/10 automated unit tests passed.
+- 10/10 unit tests and 2/2 Playwright browser tests pass in CI.
 - Local classifier matched 15 of 18 authored synthetic first-level reference labels (83.3%).
 
-This small development fixture is not an independent evaluation dataset or a measure of LLM accuracy. Browser end-to-end testing and live provider testing remain pending.
+This small development fixture is not an independent evaluation dataset or a measure of LLM accuracy. Live provider testing is still pending.
 
 ## Privacy and limitations
 
@@ -52,6 +70,6 @@ Local v3 mode does not send course titles to an AI provider. The optional privat
 
 ## License
 
-The original project documentation identifies the license as MIT. A standalone LICENSE file has not been added.
+MIT, see [LICENSE](LICENSE).
 
 Project maintained by [rafiasimran](https://github.com/rafiasimran).
