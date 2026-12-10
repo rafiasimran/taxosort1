@@ -1,7 +1,7 @@
 name: TaxoSort quality
 on:
   push:
-    branches: [enhancement/taxosort-v3]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -15,7 +15,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run format:check
       - run: npm run build
       - run: npm install --no-save --no-audit --no-fund @playwright/test@1.58.2
       - run: npx playwright install --with-deps chromium
