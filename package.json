@@ -10,7 +10,9 @@
     "dev": "vite",
     "test": "node --experimental-strip-types --test tests/core.test.ts",
     "build": "tsc --noEmit && npm test && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "format": "prettier --write src api tests",
+    "format:check": "prettier --check src api tests"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -20,6 +22,7 @@
     "@types/node": "^22.15.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "prettier": "^3.10.2",
     "typescript": "^5.9.3",
     "vite": "^7.3.0"
   }
