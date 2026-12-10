@@ -1,75 +1,87 @@
-# TaxoSort — Learning Content Classification & Analytics
+# TaxoSort
 
-TaxoSort is a portfolio application for organizing course catalogs into structured learning taxonomies. It helps learning and development teams explore consistent metadata, review classification suggestions and prepare data for LMS import workflows.
+Sort a list of course titles into a learning taxonomy, check the suggestions by hand, and export clean metadata for an LMS.
 
-**[Launch TaxoSort](https://taxosort-v3.vercel.app)** — free local demo, no API key required.
+**[Try the demo](https://taxosort-v3.vercel.app)** (runs entirely in the browser, no API key)
 
-**Current release:** v3 — React, TypeScript and Vite. Previous iterations are documented in [CHANGELOG.md](CHANGELOG.md).
+## Why I built it
 
-## Features
+Course catalogs grow fast and the metadata rarely keeps up. One team tags a course "Data", another "Analytics", a third leaves it empty, and after a few years nobody can answer simple questions like "how much leadership training do we actually offer?". Fixing that by hand in a spreadsheet is slow and inconsistent.
 
-- Three taxonomy frameworks: Standard L&D, revised Bloom's Taxonomy-inspired classification, and Skills & Competency.
-- Free local keyword-based classification with deduplication, input limits and uncertainty handling.
-- Human review: inspect, edit and approve taxonomy fields before exporting.
-- Filtered CSV and JSON exports with review provenance and common spreadsheet formula-prefix safeguards.
-- An optional private server-side AI endpoint with bounded batches and response validation.
-- An evaluation lab comparing local first-level classifications with synthetic reference labels.
+I wanted a small tool that does the first pass automatically but never pretends to be sure. Every suggestion stays editable, and nothing is exported until someone has looked at it.
 
-## Try it
+## How it works
 
-1. Open the v3 demo.
-2. Load the synthetic sample or enter one course title per line.
-3. Select a taxonomy and classify using the free local engine.
-4. Review the suggestions, correct fields and approve rows.
-5. Filter and export the results. Open the Evaluation Lab to inspect benchmark results.
+1. **Paste titles**, one per line. Duplicates (case-insensitive) are removed, and input is capped at 100 titles of up to 300 characters.
+2. **Pick a taxonomy.** There are three, each with four levels:
+   - Standard L&D: domain, category, subcategory, topic
+   - Bloom's-style: cognitive level, learning domain, skill area, proposed outcome
+   - Skills & competency: function, competency, skill, proficiency
+3. **Classify.** The default engine is a set of keyword rules in [`src/core.ts`](src/core.ts). If exactly one rule matches, the row gets `medium` confidence; if several match, `low`. If nothing matches, the title is marked *Unclassified* instead of being forced into the closest bucket.
+4. **Review.** Open any row, correct the four fields, and approve it. Approved and pending rows can be filtered separately.
+5. **Export** the current view as CSV or JSON. Each row records whether it came from the local rules or the AI endpoint and whether a person approved it.
 
-## Development
+## Design decisions
 
-Requires Node.js 22.12 or newer.
+- **Local first.** The rules run in the browser, so the demo works offline and course titles never leave the machine. An LLM is useful but shouldn't be required to get value from the tool.
+- **The AI path is opt-in and fenced off.** [`api/classify.ts`](api/classify.ts) is a serverless function that needs a private access token and explicit consent from the user. It takes at most 8 titles per request, times out after 20 seconds, and validates the model's JSON (titles, IDs, allowed confidence values) before anything reaches the UI. The provider key only lives in server environment variables.
+- **Abstaining is a feature.** For catalog cleanup, a wrong label is worse than no label, so the classifier says *Unclassified* when it has no evidence.
+- **Safe exports.** CSV cells starting with `=`, `+`, `-` or `@` are escaped so a course title can't turn into a spreadsheet formula.
+
+## How well it works
+
+The Evaluation Lab tab runs the local classifier against 18 titles I labelled myself. It agrees on the first-level domain for 15 of them (83%). Two of the misses come from rule order. "AI governance compliance" hits the AI rule before the compliance rule, and "Data governance and security" hits security before data. The third is a false positive: "Annual learning event" should stay unclassified, but the word "learning" pulls it into Knowledge Management.
+
+That benchmark is a sanity check rather than a real evaluation. The labels are mine and the set is small. A proper evaluation would need a few hundred titles labelled by someone else.
+
+## Running it locally
+
+Node.js 22.12 or newer.
 
 ```bash
 git clone https://github.com/rafiasimran/taxosort1.git
 cd taxosort1
 npm ci
-npm run dev          # local dev server
-npm run build        # type check, unit tests, production build
-npm run format:check # Prettier
+npm run dev           # http://localhost:5173
+npm run build         # type check + unit tests + production build
+npm run format:check
 ```
 
-Browser tests (Playwright) run against the production preview:
+End-to-end tests use Playwright against the production preview:
 
 ```bash
 npm run build && npm run preview &
 npx playwright test tests/browser.spec.cjs
 ```
 
-### Layout
+CI ([`.github/workflows/quality.yml`](.github/workflows/quality.yml)) runs formatting, type check, 10 unit tests, the build, both browser tests and `npm audit` on every push.
+
+To try the AI endpoint, see [V3.md](V3.md) for the three environment variables it needs.
+
+## Project layout
 
 ```
-src/core.ts            taxonomy frameworks, local classifier, CSV export, benchmark
+src/core.ts            taxonomies, input parsing, rules, AI response validation, CSV export, benchmark
 src/main.tsx           app shell and the classify / review workspace
-src/components/        evaluation lab and architecture pages
-api/classify.ts        optional server-side AI endpoint (Vercel function)
+src/components/        Evaluation Lab and architecture pages
+api/classify.ts        optional serverless AI endpoint
 tests/core.test.ts     unit tests (node:test)
-tests/browser.spec.cjs end-to-end tests (Playwright)
+tests/browser.spec.cjs browser tests (Playwright)
+docs/                  architecture notes and product brief
+taxosort1.html         the original single-file version (v1/v2), kept for reference
 ```
 
-See [V3.md](V3.md) for server configuration and known limitations.
+## Limitations and next steps
 
-## Verified v3 build results
+- Titles alone are thin input. Course descriptions would make classification much more reliable, and that's the first thing I'd add.
+- First-match rules can't weigh competing keywords. A scoring approach, or an embedding model, would fix most of the current misses.
+- Rows only live in browser memory, so export before closing the tab.
+- Exports are generic CSV/JSON and still need mapping to a specific LMS schema.
 
-- TypeScript check and Vite production build passed.
-- 10/10 unit tests and 2/2 Playwright browser tests pass in CI.
-- Local classifier matched 15 of 18 authored synthetic first-level reference labels (83.3%).
+## History
 
-This small development fixture is not an independent evaluation dataset or a measure of LLM accuracy. Live provider testing is still pending.
-
-## Privacy and limitations
-
-Local v3 mode does not send course titles to an AI provider. The optional private AI endpoint is disabled until server credentials and access control are configured. Provider policies and charges apply when enabled. Do not enter secrets or confidential course data into the legacy browser-key versions. Title-only classifications are suggestions; confidence is not measured accuracy. Exports require mapping to the target LMS; there are no verified direct LMS integrations or persistent storage.
+TaxoSort started as a single HTML file that called an LLM directly with a key the user pasted in. v2 added local rules and a review step. v3 is a rewrite in React and TypeScript that moved the AI call behind a server function. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
 MIT, see [LICENSE](LICENSE).
-
-Project maintained by [rafiasimran](https://github.com/rafiasimran).

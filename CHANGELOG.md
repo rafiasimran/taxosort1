@@ -1,11 +1,12 @@
 # TaxoSort — Changelog
 
-## Unreleased — engineering quality
+## Unreleased
 
-- Added architecture and product briefs.
-- Added Playwright browser scenarios and a CI workflow with dependency auditing.
-- Added dependency update configuration; activation and CI results remain unverified.
-- No new release or production deployment is claimed.
+- Merged v3 into main; the single-file version stays in taxosort1.html for reference.
+- Formatted the source with Prettier and split the Evaluation Lab and architecture pages into components.
+- Added Playwright browser tests and a CI workflow (format check, build, unit and browser tests, npm audit).
+- Fixed the private-mode browser test, which never entered titles before checking the token message.
+- Added an MIT LICENSE file and committed the npm lockfile.
 
 ## v3 — Current release
 
@@ -26,4 +27,4 @@
 - Browser-based single-file learning content classifier using user-supplied provider credentials.
 - Retained for historical reference; not the recommended application.
 
-Earlier source and deployments are retained for rollback and reference. Browser end-to-end testing, live provider verification and final integration into main remain outstanding.
+Earlier source and deployments are retained for reference. Live provider verification is still outstanding.
