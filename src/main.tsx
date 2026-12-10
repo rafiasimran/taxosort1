@@ -329,9 +329,6 @@ function App() {
         ) : (
           <AboutPanel />
         )}
-        <footer>
-          TaxoSort v3 · Independent portfolio prototype · Generic exports require LMS mapping.
-        </footer>
       </main>
     </div>
   );
